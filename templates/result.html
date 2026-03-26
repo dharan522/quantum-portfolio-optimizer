@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>📊 Optimization Result</h2>
+
+    <p><strong>Selected Assets:</strong></p>
+    <ul>
+        {% for asset in selected_assets %}
+        <li>{{ asset }}</li>
+        {% endfor %}
+    </ul>
+
+    <p><strong>QUBO Value:</strong> {{ value }}</p>
+
+    <h3>Asset Selection</h3>
+    <div class="bars">
+        {% for i in range(assets|length) %}
+        <div class="bar {% if solution[i] == 1 %}active{% endif %}">
+            {{ assets[i] }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>
